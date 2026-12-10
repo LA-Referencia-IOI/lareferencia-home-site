@@ -66,7 +66,7 @@ defaults:
   values:
     permalink: 'en/news/:title'
     language: en
-    layout: news
+    layout: news-editorial
     published: true
 - scope:
     path: '_news/es'
@@ -74,7 +74,7 @@ defaults:
   values:
     permalink: 'es/news/:title'
     language: es
-    layout: news
+    layout: news-editorial
     published: true
 - scope:
     path: '_news/pt'
@@ -82,7 +82,7 @@ defaults:
   values:
     permalink: 'pt/news/:title'
     language: pt
-    layout: news
+    layout: news-editorial
     published: true
 - scope:
     path: '_members/en'

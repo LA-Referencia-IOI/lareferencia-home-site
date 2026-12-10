@@ -1,0 +1,95 @@
+# Sveltia CMS configuration for LA Referencia
+backend:
+  name: github
+  repo: LA-Referencia-IOI/lareferencia-home-site
+  branch: main
+  # Replace with your deployed Cloudflare Worker URL (sveltia-cms-auth) for "Sign in with GitHub":
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+
+app_title: "LA Referencia — Gestión de Noticias"
+logo:
+  src: /assets/img/la-referencia-logo.png
+
+media_folder: assets/img/news
+public_folder: /assets/img/news
+
+i18n:
+  structure: multiple_folders
+  locales: [es, en, pt]
+  default_locale: es
+  initial_locales: all
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: news
+    label: "Noticias"
+    label_singular: "Noticia"
+    folder: _news
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    i18n: true
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: layout
+        label: "Layout"
+        widget: hidden
+        default: "news-editorial"
+        i18n: duplicate
+
+      - name: published
+        label: "Publicado"
+        widget: boolean
+        default: true
+        i18n: duplicate
+        hint: "Desactivar para guardar como borrador oculto en los 3 idiomas."
+
+      - name: date
+        label: "Fecha de publicación"
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DD HH:mm:ss"
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm:ss"
+        i18n: duplicate
+
+      - name: image
+        label: "Imagen destacada"
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: "Se comparte automáticamente entre las versiones en Español, Inglés y Portugués."
+
+      - name: image_alt
+        label: "Texto alternativo de la imagen (Accesibilidad)"
+        widget: string
+        required: false
+        i18n: true
+
+      - name: title
+        label: "Título de la noticia"
+        widget: string
+        required: true
+        i18n: true
+
+      - name: summary
+        label: "Resumen corto (opcional)"
+        widget: text
+        required: false
+        i18n: true
+        hint: "Se muestra en el listado de noticias. Si se deja vacío, se toma el primer párrafo."
+
+      - name: body
+        label: "Contenido de la noticia"
+        widget: markdown
+        required: true
+        i18n: true
