@@ -18,8 +18,8 @@ published: true
   <ul class="post-item-list" id="news-list">
     {% for item in news_items %}
       {% assign item_image = item.image %}
-      <li class="post-item{% unless item_image %} post-item--text-only{% endunless %}" data-index="{{ forloop.index0 }}">
-        {% if item_image %}
+      <li class="post-item{% if item_image == nil or item_image == '' %} post-item--text-only{% endif %}" data-index="{{ forloop.index0 }}">
+        {% if item_image and item_image != "" %}
           <a class="post-item-media" href="{{ item.url | relative_url }}">
             <img src="{{ item_image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy">
           </a>

@@ -16,6 +16,7 @@ github_username: ''
 
 default_language: 'es'
 fallback_page: 'home'
+future: true
 
 # Build settings
 theme: minima

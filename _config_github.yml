@@ -13,6 +13,7 @@ github_username: ''
 
 default_language: 'es'
 fallback_page: 'home'
+future: true
 
 theme: minima
 markdown: kramdown

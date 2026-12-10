@@ -10,6 +10,9 @@ app_title: "LA Referencia — Gestión de Noticias"
 logo:
   src: /assets/img/la-referencia-logo.png
 
+output:
+  omit_empty_optional_fields: true
+
 media_folder: assets/img/news
 public_folder: /assets/img/news
 
@@ -57,9 +60,9 @@ collections:
         label: "Fecha de publicación"
         widget: datetime
         default: "{{now}}"
-        format: "YYYY-MM-DD HH:mm:ss"
+        format: "YYYY-MM-DD"
         date_format: "YYYY-MM-DD"
-        time_format: "HH:mm:ss"
+        time_format: false
         i18n: duplicate
 
       - name: image
